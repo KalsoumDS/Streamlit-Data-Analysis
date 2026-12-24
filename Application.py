@@ -5,8 +5,11 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 
+from theme_kit import inject as inject_theme, hero, mascot_html, brand
+
 # Config page
 st.set_page_config(page_title="Analyse des Données AVC", layout="wide")
+inject_theme()
 
 # Chargement des données (fichier local ou upload)
 def load_data():
@@ -20,6 +23,14 @@ def load_data():
         st.stop()
 
 df = load_data()
+
+st.markdown(hero(
+    kicker="EXPLORATION DE DONNÉES · AVC",
+    title="Analyse de la cohorte <span>cardiovasculaire</span>",
+    subtitle="Visualisations interactives : distributions, corrélations, facteurs de risque et répartition par statut AVC.",
+    mascot=mascot_html("heart", "Votre cœur en données"),
+    highlight="cardiovasculaire",
+), unsafe_allow_html=True)
 
 # Prétraitement
 df["bmi"] = df["bmi"].fillna(df["bmi"].median())
@@ -50,6 +61,7 @@ df_cleaned[["age", "bmi", "avg_glucose_level"]] = scaler.fit_transform(
 )
 
 # Menu
+st.sidebar.markdown(brand("DataViz", "Cohorte AVC", "Analyse exploratoire"), unsafe_allow_html=True)
 menu = st.sidebar.selectbox(
     "Menu",
     [
