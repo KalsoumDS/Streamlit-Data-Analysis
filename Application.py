@@ -9,7 +9,7 @@ from theme_kit import inject as inject_theme, hero, mascot_html, brand
 
 # Config page
 st.set_page_config(page_title="Analyse des Données AVC", layout="wide")
-inject_theme()
+inject_theme(file_types="CSV")
 
 # Chargement des données (fichier local ou upload)
 def load_data():
